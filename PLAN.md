@@ -17,7 +17,7 @@
 - [x] `src/TopState.js`, `src/GameState.js`, `src/GameEndState.js`
 
 ## Milestone 3: Full Verification & QA Sign-Off
-- [ ] Headless Chromium Playwright verification (boot, title/TopState stage 0, control mode switch, dive into GameState, shooting, dashing, focus, enemy kills, healthbars, pickups, surface return, fish feeding, stages 0→1→2→3→GameEndState, death & life loss, game over reset, zero 404s, zero console errors)
-- [ ] Visual screenshot inspection of all key states against `_source/assets/images/ss_1.png`, `ss_2.png`, `ss_3.png`
-- [ ] Fix any defects reported by Reviewer until clean PASS
-- [ ] Clean local git commits & final report to Overall Coordinator
+- [x] Headless Chromium Playwright verification (boot, title/TopState stage 0, control mode switch, dive into GameState, shooting, dashing, focus, enemy kills, healthbars, pickups, surface return, fish feeding, stages 0→1→2→3→GameEndState, death & life loss, game over reset, zero 404s, zero console errors)
+- [x] Visual screenshot inspection of all key states against `_source/assets/images/ss_1.png`, `ss_2.png`, `ss_3.png`
+- [x] Fix any defects reported by Reviewer until clean PASS
+- [x] Clean local git commits & final report to Overall Coordinator

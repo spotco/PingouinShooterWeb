@@ -36,24 +36,6 @@ function drawLoadingScreen(ctx, width, height, ratio) {
 	ctx.restore();
 }
 
-function wireMuteButton() {
-	const muteBtn = document.getElementById("mute-button");
-	if (!muteBtn) return;
-
-	const syncLabel = () => {
-		const isMuted = Boolean(FlxG.sound.muted);
-		muteBtn.setAttribute("aria-pressed", isMuted ? "true" : "false");
-		muteBtn.textContent = isMuted ? "Unmute" : "Mute";
-	};
-
-	syncLabel();
-	muteBtn.addEventListener("click", () => {
-		FlxG.sound.toggleMute();
-		syncLabel();
-		muteBtn.blur();
-	});
-}
-
 function installDebugHook() {
 	window.__GAME_DEBUG__ = {
 		getState() {
@@ -171,7 +153,6 @@ async function boot() {
 	Stats.set_stage_params();
 
 	FlxG.init(canvas, new TopState());
-	wireMuteButton();
 	installDebugHook();
 }
 
