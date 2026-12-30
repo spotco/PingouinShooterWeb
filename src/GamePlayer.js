@@ -52,7 +52,17 @@ export class GamePlayer extends FlxGroup {
 
 		let facing_x = 0.0;
 		let facing_y = 0.0;
-		if (Stats._control_mode === ControlMode.ControlMode_ARROWZX) {
+		if (FlxG.touch.active) {
+			if (FlxG.touch.moveX !== 0 || FlxG.touch.moveY !== 0) {
+				facing_x = -FlxG.touch.moveX;
+				facing_y = -FlxG.touch.moveY;
+			} else {
+				if (Util.move_left()) facing_x = 1;
+				if (Util.move_right()) facing_x = -1;
+				if (Util.move_up()) facing_y = 1;
+				if (Util.move_down()) facing_y = -1;
+			}
+		} else if (Stats._control_mode === ControlMode.ControlMode_ARROWZX) {
 			if (Util.move_left()) {
 				facing_x = 1;
 			}

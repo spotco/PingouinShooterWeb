@@ -156,10 +156,13 @@ export class SoundManager {
       this._bgm.volume = this._bgmVolume;
       this._bgm.muted = this._muted;
       if (!this._muted && this._bgm.paused) {
-        const p = this._bgm.play();
+        const audio = this._bgm;
+        const p = audio.play();
         if (p && typeof p.catch === "function") {
           p.catch(() => {
-            this._pendingMusic = { path, volume: this._bgmVolume };
+            if (this._bgm === audio) {
+              this._pendingMusic = { path, volume: this._bgmVolume };
+            }
           });
         }
       }
@@ -183,7 +186,9 @@ export class SoundManager {
     const p = audio.play();
     if (p && typeof p.catch === "function") {
       p.catch(() => {
-        this._pendingMusic = { path, volume: this._bgmVolume };
+        if (this._bgm === audio) {
+          this._pendingMusic = { path, volume: this._bgmVolume };
+        }
       });
     }
   }

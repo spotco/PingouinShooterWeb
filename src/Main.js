@@ -4,6 +4,7 @@ import { Stats } from "./Stats.js";
 import { TopState } from "./TopState.js";
 import { GameState } from "./GameState.js";
 import { GameEndState } from "./GameEndState.js";
+import { TouchControls } from "./TouchControls.js";
 
 function drawLoadingScreen(ctx, width, height, ratio) {
 	ctx.save();
@@ -87,7 +88,9 @@ function installDebugHook() {
 				counts,
 				frameCount: FlxG.frameCount,
 				audioUnlocked: Boolean(FlxG.sound.unlocked ?? FlxG.sound._unlocked),
-				muted: FlxG.sound.muted
+				muted: FlxG.sound.muted,
+				touchActive: FlxG.touch.active,
+				touchFocus: FlxG.touch.focus
 			};
 		},
 
@@ -153,6 +156,7 @@ async function boot() {
 	Stats.set_stage_params();
 
 	FlxG.init(canvas, new TopState());
+	TouchControls.init();
 	installDebugHook();
 }
 

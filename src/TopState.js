@@ -158,8 +158,19 @@ export class TopState extends FlxState {
 	}
 
 	update_controls() {
+		if (FlxG.touch.active) {
+			if (this._pressz != null) {
+				this._pressz.size = 12;
+				this._pressz.text = "Tap SHOOT!";
+			}
+			FlxG.mouse.visible = false;
+			if (this._controls_arrowzx == null) return;
+			this._controls_text.text = "Shoot: SHOOT\nDash: DASH\nFocus: FOCUS\nMove:\n   Stick";
+			return;
+		}
 		if (Stats._control_mode === ControlMode.ControlMode_ARROWZX) {
 			if (this._pressz != null) {
+				this._pressz.size = 15;
 				this._pressz.text = "Press Z!";
 			}
 			FlxG.mouse.visible = false;
@@ -167,6 +178,7 @@ export class TopState extends FlxState {
 			this._controls_text.text = "Shoot: Z\nDash: X\nFocus: Shift\nMove:\n   Arrow keys";
 		} else {
 			if (this._pressz != null) {
+				this._pressz.size = 15;
 				this._pressz.text = "  Click!";
 			}
 			FlxG.mouse.visible = true;
@@ -180,7 +192,7 @@ export class TopState extends FlxState {
 		if (this._kill) return;
 
 		if (this._controls_arrowzx != null) {
-			if (FlxG.mouse.justPressed) {
+			if (!FlxG.touch.active && FlxG.mouse.justPressed) {
 				const mx = FlxG.mouse.x;
 				const my = FlxG.mouse.y;
 				const onArrow =

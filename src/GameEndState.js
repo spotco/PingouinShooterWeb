@@ -39,7 +39,8 @@ export class GameEndState extends FlxState {
 		this._theend.visible = false;
 		this.add(this._theend);
 
-		this._press_to_continue = Util.cons_text(FlxG.width * 0.5 - 55, FlxG.height * 0.6, "(Press Z to restart)", 0xFFFFFFFF, 10);
+		const restartPrompt = FlxG.touch.active ? "(Tap to restart)" : "(Press Z to restart)";
+		this._press_to_continue = Util.cons_text(FlxG.width * 0.5 - 55, FlxG.height * 0.6, restartPrompt, 0xFFFFFFFF, 10);
 		this._press_to_continue.visible = false;
 		this.add(this._press_to_continue);
 	}
@@ -82,9 +83,16 @@ export class GameEndState extends FlxState {
 			this._fadeout.alpha += 0.05;
 			if (this._fadeout.alpha >= 1) {
 				this._theend.visible = true;
+				this._press_to_continue.text = FlxG.touch.active ? "(Tap to restart)" : "(Press Z to restart)";
 				this._press_to_continue.visible = true;
 			}
-			if (this._theend.visible && (FlxG.keys.justPressed.Z || FlxG.mouse.justPressed)) {
+			if (
+				this._theend.visible &&
+				(FlxG.keys.justPressed.Z ||
+					FlxG.mouse.justPressed ||
+					FlxG.touch.justTappedCanvas ||
+					FlxG.touch.justPressedShoot)
+			) {
 				Stats._stage = 0;
 				Stats.set_stage_params();
 				FlxG.switchState(new TopState());

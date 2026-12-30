@@ -139,6 +139,22 @@ export class FlxG {
     },
   };
 
+  static touch = {
+    active: false,
+    moveX: 0,
+    moveY: 0,
+    shoot: false,
+    justPressedShoot: false,
+    dash: false,
+    justPressedDash: false,
+    focus: false,
+    justTappedCanvas: false,
+  };
+
+  static _lastTouchTime = -Infinity;
+  static _onTouchFocusReset = null;
+  static _onTouchReset = null;
+
   static sound = new SoundManager();
   static state = null;
 
@@ -183,6 +199,18 @@ export class FlxG {
       FlxG.sound.unlock();
     };
 
+    window.addEventListener("touchstart", unlockAudio, {
+      capture: true,
+      passive: true,
+    });
+    window.addEventListener("pointerdown", unlockAudio, {
+      capture: true,
+      passive: true,
+    });
+    document.addEventListener("contextmenu", (e) => {
+      e.preventDefault();
+    });
+
     window.addEventListener("keydown", (e) => {
       unlockAudio();
 
@@ -222,6 +250,17 @@ export class FlxG {
       FlxG.mouse.pressed = false;
       FlxG.mouse.justPressed = false;
       FlxG.mouse.justPressedRight = false;
+      if (typeof FlxG._onTouchReset === "function") {
+        FlxG._onTouchReset();
+      } else {
+        FlxG.touch.moveX = 0;
+        FlxG.touch.moveY = 0;
+        FlxG.touch.shoot = false;
+        FlxG.touch.justPressedShoot = false;
+        FlxG.touch.dash = false;
+        FlxG.touch.justPressedDash = false;
+        FlxG.touch.justTappedCanvas = false;
+      }
     });
 
     const updateMousePos = (clientX, clientY) => {
@@ -233,6 +272,7 @@ export class FlxG {
     };
 
     window.addEventListener("mousemove", (e) => {
+      if (performance.now() - FlxG._lastTouchTime < 500) return;
       updateMousePos(e.clientX, e.clientY);
     });
 
@@ -243,6 +283,7 @@ export class FlxG {
 
       FlxG._canvas.addEventListener("mousedown", (e) => {
         unlockAudio();
+        if (performance.now() - FlxG._lastTouchTime < 500) return;
         updateMousePos(e.clientX, e.clientY);
         if (e.button === 0) {
           FlxG.mouse.pressed = true;
@@ -290,6 +331,11 @@ export class FlxG {
       if (FlxG.state && typeof FlxG.state.destroy === "function") {
         FlxG.state.destroy();
       }
+      if (typeof FlxG._onTouchFocusReset === "function") {
+        FlxG._onTouchFocusReset();
+      } else {
+        FlxG.touch.focus = false;
+      }
       FlxG.state = next;
       if (FlxG.state && typeof FlxG.state.create === "function") {
         FlxG.state.create();
@@ -303,6 +349,9 @@ export class FlxG {
     }
     FlxG.mouse.justPressed = false;
     FlxG.mouse.justPressedRight = false;
+    FlxG.touch.justPressedShoot = false;
+    FlxG.touch.justPressedDash = false;
+    FlxG.touch.justTappedCanvas = false;
   }
 
   static stepFrame() {

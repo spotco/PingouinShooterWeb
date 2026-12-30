@@ -544,27 +544,41 @@ export class GameState extends FlxState {
 	player_control() {
 		this._control_vec.x = 0;
 		this._control_vec.y = 0;
-		if (Util.move_left()) {
-			this._control_vec.x = -1;
-		}
-		if (Util.move_right()) {
-			this._control_vec.x = 1;
-		}
-		if (Util.move_up()) {
-			this._control_vec.y = -1;
-		}
-		if (Util.move_down()) {
-			this._control_vec.y = 1;
+		let useAnalog = false;
+		if (FlxG.touch.active && (FlxG.touch.moveX !== 0 || FlxG.touch.moveY !== 0)) {
+			this._control_vec.x = FlxG.touch.moveX;
+			this._control_vec.y = FlxG.touch.moveY;
+			useAnalog = true;
+		} else {
+			if (Util.move_left()) {
+				this._control_vec.x = -1;
+			}
+			if (Util.move_right()) {
+				this._control_vec.x = 1;
+			}
+			if (Util.move_up()) {
+				this._control_vec.y = -1;
+			}
+			if (Util.move_down()) {
+				this._control_vec.y = 1;
+			}
 		}
 		if (this._player._dash_ct > 0 && !this._control_vec.isZero()) {
-			this._control_vec.normalize().scale(3);
+			if (useAnalog) {
+				const mag = Math.min(1, Math.hypot(this._control_vec.x, this._control_vec.y));
+				this._control_vec.normalize().scale(3 * mag);
+			} else {
+				this._control_vec.normalize().scale(3);
+			}
 			this._player._vx = this._player._dash_vec.x + this._control_vec.x;
 			this._player._vy = this._player._dash_vec.y + this._control_vec.y;
 		} else if (!this._control_vec.isZero()) {
-			if (Util.focus()) {
-				this._control_vec.normalize().scale(2);
+			const speed = Util.focus() ? 2 : 5;
+			if (useAnalog) {
+				const mag = Math.min(1, Math.hypot(this._control_vec.x, this._control_vec.y));
+				this._control_vec.normalize().scale(speed * mag);
 			} else {
-				this._control_vec.normalize().scale(5);
+				this._control_vec.normalize().scale(speed);
 			}
 
 			this._player._vx = this._control_vec.x;

@@ -11,40 +11,46 @@ export class Util {
   static FLXPT_ZERO = new FlxPoint(0, 0);
 
   static move_left() {
+    if (FlxG.touch.active && FlxG.touch.moveX < -0.2) return true;
     return Stats._control_mode === ControlMode_ARROWZX
       ? FlxG.keys.pressed.LEFT
       : FlxG.keys.pressed.A;
   }
 
   static move_right() {
+    if (FlxG.touch.active && FlxG.touch.moveX > 0.2) return true;
     return Stats._control_mode === ControlMode_ARROWZX
       ? FlxG.keys.pressed.RIGHT
       : FlxG.keys.pressed.D;
   }
 
   static move_up() {
+    if (FlxG.touch.active && FlxG.touch.moveY < -0.2) return true;
     return Stats._control_mode === ControlMode_ARROWZX
       ? FlxG.keys.pressed.UP
       : FlxG.keys.pressed.W;
   }
 
   static move_down() {
+    if (FlxG.touch.active && FlxG.touch.moveY > 0.2) return true;
     return Stats._control_mode === ControlMode_ARROWZX
       ? FlxG.keys.pressed.DOWN
       : FlxG.keys.pressed.S;
   }
 
   static focus() {
-    return FlxG.keys.pressed.SHIFT;
+    return FlxG.keys.pressed.SHIFT || (FlxG.touch.active && FlxG.touch.focus);
   }
 
   static shoot() {
+    if (FlxG.touch.active && FlxG.touch.shoot) return true;
     return Stats._control_mode === ControlMode_ARROWZX
       ? FlxG.keys.pressed.Z
       : FlxG.mouse.pressed;
   }
 
   static dash() {
+    if (FlxG.touch.active && FlxG.touch.justPressedDash) return true;
     return Stats._control_mode === ControlMode_ARROWZX
       ? FlxG.keys.justPressed.X
       : FlxG.mouse.justPressedRight;
